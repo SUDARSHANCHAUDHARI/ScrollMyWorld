@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scroll My World"
+  short_description: "Build seamless scroll-driven cinematic worlds"
+  default_prompt: "Use $scroll-my-world to turn my brand into a seamless scroll-driven cinematic journey."

@@ -1,0 +1,11 @@
+{
+  "name": "scroll-my-world-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:core": "node --test tests/scroll-core.test.js",
+    "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'"
+  }
+}

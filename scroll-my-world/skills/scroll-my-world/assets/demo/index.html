@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="A deterministic, no-credits Scroll My World demonstration.">
+    <title>Scroll My World — Synthetic Demo</title>
+    <link rel="stylesheet" href="../runtime/scroll-my-world.css">
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #17181d; }
+      #journey {
+        --smw-bg: #eee8db;
+        --smw-ink: #17181d;
+        --smw-ink-soft: #4f535d;
+        --smw-accent: #e15c3d;
+      }
+      .afterword {
+        display: grid;
+        min-height: 70vh;
+        place-items: center;
+        padding: 3rem;
+        color: white;
+        font: 600 clamp(1.5rem, 4vw, 3.5rem)/1.1 system-ui, sans-serif;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="journey"></div>
+      <section class="afterword">The sticky journey releases cleanly into ordinary page content.</section>
+    </main>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

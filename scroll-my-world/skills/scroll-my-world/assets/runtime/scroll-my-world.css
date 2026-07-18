@@ -1,0 +1,259 @@
+@layer scroll-my-world {
+  .smw-root {
+    --smw-bg: #efece6;
+    --smw-ink: #17181d;
+    --smw-ink-soft: #585b64;
+    --smw-accent: #e45b3d;
+    --smw-font-display: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+    --smw-font-body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    position: relative;
+    min-height: var(--smw-journey-height, 200vh);
+    color: var(--smw-ink);
+    background: var(--smw-bg);
+    font-family: var(--smw-font-body);
+    isolation: isolate;
+  }
+
+  .smw-viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+    background: var(--smw-bg);
+  }
+
+  @supports (height: 100dvh) {
+    .smw-viewport { height: 100dvh; }
+  }
+
+  .smw-stage,
+  .smw-scene,
+  .smw-scene__still,
+  .smw-scene__video,
+  .smw-shade,
+  .smw-copy-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .smw-stage { z-index: 1; }
+
+  .smw-scene {
+    opacity: 0;
+    overflow: hidden;
+    background: var(--smw-bg);
+    will-change: opacity;
+  }
+
+  .smw-scene__still,
+  .smw-scene__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .smw-scene__still {
+    z-index: 1;
+    transition: opacity 120ms linear;
+  }
+
+  .smw-scene__video { z-index: 2; }
+  .smw-scene--painted .smw-scene__still { opacity: 0; }
+
+  .smw-shade {
+    z-index: 10;
+    width: min(68vw, 60rem);
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--smw-bg) 0%, color-mix(in srgb, var(--smw-bg) 78%, transparent) 38%, transparent 100%);
+  }
+
+  .smw-copy-layer { z-index: 20; pointer-events: none; }
+
+  .smw-copy {
+    position: absolute;
+    top: 50%;
+    left: clamp(1.25rem, 6vw, 6rem);
+    width: min(38rem, 42vw);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(-50% + var(--smw-copy-shift, 0rem)));
+    transition: opacity 80ms linear;
+    will-change: opacity, transform;
+  }
+
+  .smw-copy__eyebrow {
+    margin: 0 0 0.9rem;
+    color: var(--smw-section-accent, var(--smw-accent));
+    font-size: 0.78rem;
+    font-weight: 760;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .smw-copy__title {
+    max-width: 13ch;
+    margin: 0;
+    font-family: var(--smw-font-display);
+    font-size: clamp(2.4rem, 5.7vw, 5.8rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .smw-copy__body {
+    max-width: 42ch;
+    margin: 1.4rem 0 0;
+    color: var(--smw-ink-soft);
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .smw-copy__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .smw-copy__tags li {
+    padding: 0.48rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--smw-section-accent, var(--smw-accent)) 34%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--smw-section-accent, var(--smw-accent)) 12%, var(--smw-bg));
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+
+  .smw-copy__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+
+  .smw-button {
+    display: inline-flex;
+    min-height: 2.9rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    color: inherit;
+    font-weight: 720;
+    text-decoration: none;
+  }
+
+  .smw-button--primary {
+    color: white;
+    background: var(--smw-section-accent, var(--smw-accent));
+  }
+
+  .smw-button--secondary {
+    border: 1px solid color-mix(in srgb, var(--smw-ink) 28%, transparent);
+    background: color-mix(in srgb, var(--smw-bg) 76%, transparent);
+  }
+
+  .smw-header {
+    position: absolute;
+    z-index: 30;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 2.5vw, 2rem) clamp(1.25rem, 6vw, 6rem);
+  }
+
+  .smw-brand {
+    color: var(--smw-ink);
+    font-family: var(--smw-font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .smw-nav {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border: 1px solid color-mix(in srgb, var(--smw-ink) 12%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--smw-bg) 72%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  .smw-nav__item {
+    min-height: 2.3rem;
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    color: var(--smw-ink-soft);
+    background: transparent;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .smw-nav__item:hover,
+  .smw-nav__item:focus-visible,
+  .smw-nav__item--active {
+    color: var(--smw-ink);
+    outline: 2px solid var(--smw-accent);
+    outline-offset: 1px;
+  }
+
+  .smw-progress {
+    position: absolute;
+    z-index: 40;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: color-mix(in srgb, var(--smw-accent) 16%, transparent);
+  }
+
+  .smw-progress__bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: var(--smw-accent);
+  }
+
+  @media (max-width: 860px) {
+    .smw-nav { display: none; }
+
+    .smw-shade {
+      top: auto;
+      width: 100%;
+      height: 64%;
+      background: linear-gradient(0deg, var(--smw-bg) 5%, color-mix(in srgb, var(--smw-bg) 76%, transparent) 46%, transparent 100%);
+    }
+
+    .smw-copy {
+      top: auto;
+      right: 1.25rem;
+      bottom: calc(clamp(3.5rem, 11dvh, 7rem) + env(safe-area-inset-bottom));
+      left: 1.25rem;
+      width: auto;
+      max-width: 36rem;
+      transform: translateY(var(--smw-copy-shift, 0rem));
+    }
+
+    .smw-copy__title { font-size: clamp(2.1rem, 11vw, 4rem); }
+    .smw-copy__body { font-size: 1rem; }
+    .smw-scene__still, .smw-scene__video { object-position: center 44%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .smw-copy,
+    .smw-scene__still { transition: none; }
+  }
+}

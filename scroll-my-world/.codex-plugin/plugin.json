@@ -1,0 +1,37 @@
+{
+  "name": "scroll-my-world",
+  "version": "0.1.0",
+  "description": "Build seamless scroll-driven cinematic brand journeys from generated or existing video clips.",
+  "author": {
+    "name": "SudarshanTechLabs",
+    "email": "sudarshantechlabs@gmail.com",
+    "url": "https://github.com/SUDARSHANCHAUDHARI"
+  },
+  "license": "MIT",
+  "keywords": [
+    "scroll",
+    "cinematic",
+    "video",
+    "landing-page",
+    "diorama",
+    "generative-media"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Scroll My World",
+    "shortDescription": "Build seamless scroll-driven cinematic worlds",
+    "longDescription": "Create, validate, and integrate cinematic landing pages where scrolling drives a frame-locked chain of pre-rendered camera clips.",
+    "developerName": "SudarshanTechLabs",
+    "category": "Design",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Turn my brand into a scroll-driven world.",
+      "Validate the seams in my cinematic clip chain.",
+      "Integrate a generated journey into my website."
+    ],
+    "brandColor": "#E15C3D"
+  }
+}
