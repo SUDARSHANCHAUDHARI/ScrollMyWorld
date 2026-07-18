@@ -1,38 +1,109 @@
 # Scroll My World
 
-An installable Codex/Claude-compatible skill for building cinematic landing pages where scrolling scrubs through a validated chain of pre-rendered camera clips.
+An agent skill for Claude Code, Codex, and other `SKILL.md`-compatible agents that turns
+any brand, product, place, or idea into an immersive scroll-scrubbed cinematic journey.
+As the visitor scrolls, a pre-rendered camera moves continuously through the ordered
+scenes; scroll controls time, while the generated video supplies the real camera motion.
 
-The implementation separates three concerns:
+The skill interviews the user, estimates generation cost before spending credits,
+generates a frame-locked desktop chain and optional native 9:16 chain, validates every
+encoded seam, and integrates a dependency-free browser runtime.
 
-- asset generation through any provider that can frame-lock the required endpoints;
-- deterministic boundary extraction, encoding, and SSIM validation;
-- a dependency-free ES-module runtime with real crossfades and bounded Blob memory.
+## Install
 
-## Repository layout
+### Claude Code plugin
 
 ```text
-scroll-my-world/
-├── .codex-plugin/plugin.json
-└── skills/scroll-my-world/
-    ├── SKILL.md
-    ├── agents/openai.yaml
-    ├── references/
-    ├── scripts/
-    └── assets/
-tests/
+/plugin marketplace add SUDARSHANCHAUDHARI/ScrollMyWorld
+/plugin install scroll-my-world@scroll-my-world
 ```
 
-The installable plugin is nested because Codex plugin identifiers require normalized kebab-case matching the plugin directory name, while this workspace is named `ScrollMyWorld`.
+Then ask Claude for a scroll-through world or invoke
+`/scroll-my-world:scroll-my-world`.
+
+### Codex and other agents
+
+Use the open [Vercel skills CLI](https://github.com/vercel-labs/skills). The direct skill
+URL works even though the repository also contains plugin packaging and tests:
+
+```bash
+npx skills add https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/tree/main/scroll-my-world/skills/scroll-my-world
+npx skills add https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/tree/main/scroll-my-world/skills/scroll-my-world -a codex
+```
+
+In Codex, invoke `$scroll-my-world`, browse it through `/skills`, or ask naturally for a
+scroll-through cinematic landing page.
+
+The current skills CLI package declares Node.js 22.20 or newer. Claude marketplace
+installation does not depend on that CLI.
+
+### Manual drop-in
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld.git
+cp -R ScrollMyWorld/scroll-my-world/skills/scroll-my-world ~/.claude/skills/
+cp -R ScrollMyWorld/scroll-my-world/skills/scroll-my-world ~/.codex/skills/
+```
 
 ## Requirements
 
-- Node.js 20 or newer.
-- `pnpm` for the repository test command.
-- Python 3.9 or newer for deterministic tooling.
-- `ffmpeg` and `ffprobe` for demo generation, boundary extraction, encoding, and SSIM validation.
-- An authenticated media provider with sufficient credits only when generating real assets.
+- The official [Higgsfield CLI](https://github.com/higgsfield-ai/cli), authenticated and
+  funded, for the default generated-media pipeline.
+- `ffmpeg` and `ffprobe` for exact boundary extraction, encoding, synthetic demo assets,
+  and decoded seam validation.
+- Python 3.9 or newer with Pillow for the optional border-connected background knockout.
+- The Codex image-generation tool or CLI is optional as an alternative still-image source.
+- Node.js 20 and `pnpm` are sufficient for this repository's tests; the separately
+  maintained skills CLI currently declares Node.js 22.20 or newer.
 
-No provider credentials, generated media, or local environment files belong in Git.
+Generated media costs credits and can take time. The skill estimates the chosen desktop
+and mobile chains and obtains explicit approval before starting paid jobs.
+Provider credentials, generated media, `.env` files, and local authentication state must
+never be committed.
+
+## What it does
+
+1. **Interviews the user** for the subject, pitch, brand kit, shared art direction,
+   ordered scenes, camera architecture, mobile choice, model tier, and budget.
+2. **Generates the visual chain** using Higgsfield or existing frame-lockable media. A
+   grounded journey uses sequential forward legs; a miniature world can use independent
+   dives plus aerial connectors.
+3. **Enforces exact handoffs** by extracting the true final decoded frame—not an estimate
+   near the end—and using rendered neighbor frames as connector endpoints.
+4. **Builds native mobile media when requested** as a complete 9:16 chain rather than an
+   unlabelled crop of the desktop film.
+5. **Validates final encodes** with SSIM and fails the build when a seam misses the
+   configured threshold.
+6. **Wires the page** with a framework-agnostic ES-module runtime supporting real
+   two-layer crossfades, bounded Blob memory, reduced motion, keyboard section controls,
+   responsive source switching, and lifecycle cleanup.
+
+## Skill contents
+
+```text
+scroll-my-world/skills/scroll-my-world/
+├── SKILL.md
+├── agents/openai.yaml
+├── references/
+│   ├── generation-workflow.md
+│   ├── higgsfield-pipeline.md
+│   ├── prompt-patterns.md
+│   ├── asset-contract.md
+│   └── runtime-integration.md
+├── scripts/
+│   ├── extract_boundary_frame.py
+│   ├── validate_seams.py
+│   ├── knockout.py
+│   └── build_synthetic_demo.py
+└── assets/
+    ├── runtime/
+    └── demo/
+```
+
+The repository also contains a Claude marketplace manifest and a Codex plugin manifest.
+The portable skill and all of its referenced resources live together inside the nested
+plugin package, so marketplace installation and direct skill installation receive the
+same implementation.
 
 ## Verify
 
@@ -40,11 +111,16 @@ No provider credentials, generated media, or local environment files belong in G
 pnpm test
 python3 /path/to/plugin-creator/scripts/validate_plugin.py scroll-my-world
 python3 /path/to/skill-creator/scripts/quick_validate.py scroll-my-world/skills/scroll-my-world
+claude plugin validate .
 ```
 
-## No-credits demo
+Validate cross-agent discovery locally with the skills CLI:
 
-With `ffmpeg` and `ffprobe` installed:
+```bash
+npx skills add ./scroll-my-world --list
+```
+
+## No-credit demo
 
 ```bash
 python3 scroll-my-world/skills/scroll-my-world/scripts/build_synthetic_demo.py
@@ -53,23 +129,14 @@ python3 scroll-my-world/skills/scroll-my-world/scripts/validate_seams.py \
 python3 -m http.server --directory scroll-my-world/skills/scroll-my-world/assets 8000
 ```
 
-Then manually open `http://localhost:8000/demo/`. Generated demo media is ignored by Git.
+Open `http://localhost:8000/demo/` manually. Generated demo media is ignored by Git.
 
-## Development
+## Attribution and license
 
-The browser runtime is composed of a pure timeline module, a DOM/video controller, and namespaced CSS. Keep the pure timeline behavior covered by Node tests and keep provider-specific generation details in skill references rather than the runtime.
+This project is inspired by and adapts workflow concepts from
+[`oso95/scroll-world`](https://github.com/oso95/scroll-world). It retains the upstream MIT
+notice in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and adds stricter encoded-frame
+validation, a true-last-frame extractor, a lifecycle-safe runtime, and dual Claude/Codex
+packaging.
 
-Before publishing changes, run the tests, both canonical validators, and the decoded seam validator. GitHub Actions are intentionally not configured; adding workflows requires explicit repository-owner approval.
-
-## Release
-
-1. Update the version in `scroll-my-world/.codex-plugin/plugin.json` using semantic versioning.
-2. Run the full verification commands above.
-3. Review `git diff` for generated media, credentials, local paths, and attribution.
-4. Commit the release atomically and create the corresponding Git tag and GitHub release.
-
-Real media generation and marketplace publication are separate, explicitly approved operations.
-
-## License
-
-MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Scroll My World is MIT licensed. See [LICENSE](LICENSE).

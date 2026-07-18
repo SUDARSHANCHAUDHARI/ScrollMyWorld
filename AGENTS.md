@@ -2,7 +2,8 @@
 
 ## Scope
 
-- Treat `scroll-my-world/` as the installable plugin package.
+- Treat `scroll-my-world/` as the self-contained installable plugin package.
+- Keep the root `.claude-plugin/marketplace.json` pointed at `./scroll-my-world`.
 - Keep the plugin identifier and its directory name as `scroll-my-world`.
 - Keep `SKILL.md` concise and route detailed guidance through `references/`.
 - Preserve the upstream MIT attribution in both repository and plugin distributions.
@@ -25,6 +26,8 @@ Run before committing runtime, tooling, or skill changes:
 pnpm test
 python3 /path/to/skill-creator/scripts/quick_validate.py scroll-my-world/skills/scroll-my-world
 python3 /path/to/plugin-creator/scripts/validate_plugin.py scroll-my-world
+claude plugin validate .
+npx skills add ./scroll-my-world --list
 ```
 
 When `ffmpeg` is available, also regenerate the ignored synthetic assets and validate every seam:

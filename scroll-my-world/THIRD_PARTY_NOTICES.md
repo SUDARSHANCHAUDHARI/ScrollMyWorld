@@ -1,6 +1,9 @@
 # Third-party notices
 
-This plugin was inspired by and adapts workflow concepts from [`oso95/scroll-world`](https://github.com/oso95/scroll-world), distributed under the MIT License.
+This plugin was inspired by and adapts workflow, prompt, pipeline, and border-connected
+background-knockout concepts from
+[`oso95/scroll-world`](https://github.com/oso95/scroll-world), distributed under the MIT
+License.
 
 ```text
 MIT License

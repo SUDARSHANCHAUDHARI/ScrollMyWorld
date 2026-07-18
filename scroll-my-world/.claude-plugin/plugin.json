@@ -1,0 +1,20 @@
+{
+  "name": "scroll-my-world",
+  "version": "0.2.0",
+  "description": "Build immersive scroll-scrubbed cinematic worlds with frame-locked generated video and a portable web runtime.",
+  "author": {
+    "name": "SudarshanTechLabs",
+    "email": "sudarshantechlabs@gmail.com"
+  },
+  "homepage": "https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld",
+  "repository": "https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld",
+  "license": "MIT",
+  "keywords": [
+    "higgsfield",
+    "landing-page",
+    "scroll",
+    "video",
+    "diorama",
+    "cinematic"
+  ]
+}

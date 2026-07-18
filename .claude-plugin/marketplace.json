@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "scroll-my-world",
+  "description": "Build and validate immersive scroll-scrubbed cinematic worlds for brands and products.",
+  "owner": {
+    "name": "SudarshanTechLabs",
+    "email": "sudarshantechlabs@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "scroll-my-world",
+      "source": "./scroll-my-world",
+      "skills": ["./skills/scroll-my-world"],
+      "description": "Interview the user, generate a frame-locked desktop or native portrait camera chain with Higgsfield or existing media, validate every encoded seam, and integrate the bundled framework-agnostic scroll runtime.",
+      "category": "design"
+    }
+  ]
+}

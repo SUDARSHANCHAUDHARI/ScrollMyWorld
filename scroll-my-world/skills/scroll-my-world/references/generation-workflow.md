@@ -37,6 +37,10 @@ higgsfield model get MODEL_ID
 higgsfield workspace list
 ```
 
+Read `higgsfield-pipeline.md` for the current command shapes. Prefer
+`higgsfield generate cost MODEL` with representative flags when the installed CLI
+supports it. Fall back to balance calibration only when cost estimation is unavailable.
+
 Historically useful model identifiers include `seedance_2_0`, `seedance_2_0_mini`, and `kling3_0`, but schemas, flags, availability, and pricing can change. Query them instead of copying stale flags.
 
 Use one model across a chain. Different renderers can preserve position while still introducing visible grain, color, or motion-character changes.

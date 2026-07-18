@@ -1,11 +1,11 @@
 ---
 name: scroll-my-world
-description: Build or integrate a cinematic landing page where scrolling scrubs through a seamless chain of pre-rendered camera clips. Use for scroll-driven brand journeys, continuous virtual walkthroughs, generated diorama worlds, product films, native portrait variants, seam diagnosis, and integration of the bundled dependency-free web runtime.
+description: Build or integrate a cinematic landing page where scrolling scrubs through a seamless chain of pre-rendered camera clips. Use for Higgsfield-generated scroll-through brand worlds, continuous virtual walkthroughs, diorama journeys, product films, native portrait variants, seam diagnosis, and integration of the bundled dependency-free web runtime in Claude Code, Codex, or another SKILL.md-compatible agent.
 ---
 
 # Scroll My World
 
-Build a scroll-driven cinematic journey from generated or existing video clips. Treat asset generation and browser playback as separate systems joined by a measurable frame-handoff contract.
+Build a scroll-driven cinematic journey from generated or existing video clips. Treat asset generation and browser playback as separate systems joined by a measurable frame-handoff contract. The default paid pipeline uses the official Higgsfield CLI; existing frame-lockable media providers remain valid.
 
 ## Non-negotiable rules
 
@@ -19,6 +19,15 @@ Build a scroll-driven cinematic journey from generated or existing video clips. 
 
 ## Workflow
 
+### 0. Check the toolchain
+
+1. Confirm `ffmpeg`, `ffprobe`, Python 3, and Pillow are available.
+2. For a Higgsfield build, confirm the `higgsfield` CLI exists. If it is missing, show the official installation options and let the user approve installation. Ask the user to run `higgsfield auth login` when authentication is required; do not handle credentials.
+3. Inspect the live model schemas with `higgsfield model get`. Require start-image support for sequential chains and both start- and end-image support for connector chains.
+4. When Codex image generation is available, offer it as the still-image source. Use one still source for the entire build.
+
+Read [higgsfield-pipeline.md](references/higgsfield-pipeline.md) before executing Higgsfield commands.
+
 ### 1. Define the brief
 
 Ask only for information that cannot be inferred safely:
@@ -28,9 +37,9 @@ Ask only for information that cannot be inferred safely:
 3. Propose five to seven ordered story beats and let the user edit them.
 4. Ask whether native portrait rendering is required and state that it approximately doubles video generation.
 5. Inspect available providers, model schemas, authentication, and live credit balance.
-6. Calibrate cost with one still and one short video when pricing is not exposed, then obtain approval.
+6. Use the provider's cost command when available. Otherwise calibrate with one still and one short video. Include reroll headroom, state the total, then obtain approval.
 
-Read [generation-workflow.md](references/generation-workflow.md) before creating paid assets.
+Read [generation-workflow.md](references/generation-workflow.md) before creating paid assets. Never start a paid generation merely because the user requested the finished page; credit spending needs its own explicit approval after the estimate.
 
 ### 2. Choose the camera architecture
 
@@ -51,9 +60,9 @@ Serve `assets/` over HTTP and review `demo/` manually. Do not use `file://`; the
 
 ### 4. Generate and encode assets
 
-Use a shared, byte-identical visual preamble for every still. Generate all desktop stills before video and reject visibly off-style stills before spending on motion.
+Use a shared, byte-identical visual preamble for every still. Generate all desktop stills before video and reject visibly off-style stills before spending on motion. For floating dioramas, use `scripts/knockout.py` only on poster copies; retain solid-background stills as video inputs.
 
-Follow [prompt-patterns.md](references/prompt-patterns.md) for still, sequential-leg, dive, and connector prompts. Follow [asset-contract.md](references/asset-contract.md) for exact boundary extraction, encoding, mobile variants, and the seam manifest.
+Follow [prompt-patterns.md](references/prompt-patterns.md) for still, sequential-leg, dive, and connector prompts. Follow [higgsfield-pipeline.md](references/higgsfield-pipeline.md) for copyable provider commands. Follow [asset-contract.md](references/asset-contract.md) for exact boundary extraction, encoding, mobile variants, and the seam manifest.
 
 ### 5. Validate every seam
 
@@ -92,7 +101,9 @@ Report which checks ran, which were skipped, and whether generation costs remain
 - `scripts/extract_boundary_frame.py` — extract the true first or final decoded frame.
 - `scripts/validate_seams.py` — calculate SSIM across encoded clip boundaries and return a failing exit code on mismatch.
 - `scripts/build_synthetic_demo.py` — create deterministic desktop and native portrait demo chains without generation credits.
+- `scripts/knockout.py` — remove only a flat border-connected still background while preserving enclosed matching details.
 - `references/generation-workflow.md` — intake, provider qualification, budgeting, and camera architecture.
+- `references/higgsfield-pipeline.md` — current CLI preflight, still/video recipes, architecture-specific chaining, and recovery.
 - `references/asset-contract.md` — frame handoff, encoding, manifests, and validation.
 - `references/prompt-patterns.md` — cohesive still and motion prompt structures.
 - `references/runtime-integration.md` — configuration, lifecycle, responsive media, and framework integration.

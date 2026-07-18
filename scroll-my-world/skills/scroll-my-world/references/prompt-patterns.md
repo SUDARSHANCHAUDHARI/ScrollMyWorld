@@ -62,3 +62,17 @@ inside the central safe area and deliberate space for interface copy near the bo
 ```
 
 Portrait prompts do not replace portrait boundary validation.
+
+## Section copy
+
+For each scene, prepare the runtime copy at the same time as the visual prompt:
+
+- `id`: short kebab-case identifier.
+- `label`: compact navigation name.
+- `eyebrow`: two to four words identifying the beat.
+- `title`: three to six words; the first is the hero promise and the last is the payoff.
+- `body`: one plain-spoken sentence from the visitor's point of view.
+- `tags`: zero to three short proof points.
+- `cta`: normally reserved for the final scene.
+
+Keep visible text out of generated media. Put readable brand and CTA copy in semantic HTML.

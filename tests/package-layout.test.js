@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pluginRoot = path.join(repoRoot, 'scroll-my-world');
+
+async function readJson(relativePath) {
+  return JSON.parse(await readFile(path.join(repoRoot, relativePath), 'utf8'));
+}
+
+test('Claude marketplace exposes the nested cross-agent plugin', async () => {
+  const marketplace = await readJson('.claude-plugin/marketplace.json');
+  const plugin = marketplace.plugins.find(({ name }) => name === 'scroll-my-world');
+
+  assert.equal(marketplace.name, 'scroll-my-world');
+  assert.equal(plugin.source, './scroll-my-world');
+  assert.deepEqual(plugin.skills, ['./skills/scroll-my-world']);
+});
+
+test('Claude and Codex manifests describe the same plugin version', async () => {
+  const claude = await readJson('scroll-my-world/.claude-plugin/plugin.json');
+  const codex = await readJson('scroll-my-world/.codex-plugin/plugin.json');
+
+  assert.equal(claude.name, 'scroll-my-world');
+  assert.equal(codex.name, claude.name);
+  assert.equal(codex.version, claude.version);
+});
+
+test('portable skill contains the generation pipeline and runtime', async () => {
+  const required = [
+    'skills/scroll-my-world/SKILL.md',
+    'skills/scroll-my-world/references/higgsfield-pipeline.md',
+    'skills/scroll-my-world/scripts/knockout.py',
+    'skills/scroll-my-world/assets/runtime/scroll-my-world.js',
+  ];
+
+  await Promise.all(required.map((relativePath) => access(path.join(pluginRoot, relativePath))));
+});
