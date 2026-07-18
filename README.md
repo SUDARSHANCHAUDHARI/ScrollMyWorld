@@ -61,6 +61,26 @@ and mobile chains and obtains explicit approval before starting paid jobs.
 Provider credentials, generated media, `.env` files, and local authentication state must
 never be committed.
 
+## Environment configuration
+
+Copy the example only when building a custom adapter around the official Higgsfield SDK:
+
+```bash
+cp .env.example .env
+```
+
+The default Higgsfield CLI pipeline does not read credentials from this file. Authenticate
+with `higgsfield auth login`; the CLI keeps its device-flow credentials outside the
+repository. The empty `HF_CREDENTIALS`, `HF_API_KEY`, and `HF_API_SECRET` entries are
+reserved for SDK-based integrations and must remain server-side.
+
+Check the local toolchain without revealing credential values:
+
+```bash
+python3 scroll-my-world/skills/scroll-my-world/scripts/check_environment.py
+python3 scroll-my-world/skills/scroll-my-world/scripts/check_environment.py --require-higgsfield
+```
+
 ## What it does
 
 1. **Interviews the user** for the subject, pitch, brand kit, shared art direction,
@@ -92,6 +112,7 @@ scroll-my-world/skills/scroll-my-world/
 │   └── runtime-integration.md
 ├── scripts/
 │   ├── extract_boundary_frame.py
+│   ├── check_environment.py
 │   ├── validate_seams.py
 │   ├── knockout.py
 │   └── build_synthetic_demo.py
@@ -107,8 +128,15 @@ same implementation.
 
 ## Verify
 
+Run the complete no-credit repository gate:
+
 ```bash
-pnpm test
+pnpm verify
+```
+
+Maintainers with the canonical Codex/Claude validators can additionally run:
+
+```bash
 python3 /path/to/plugin-creator/scripts/validate_plugin.py scroll-my-world
 python3 /path/to/skill-creator/scripts/quick_validate.py scroll-my-world/skills/scroll-my-world
 claude plugin validate .
@@ -123,9 +151,8 @@ npx skills add ./scroll-my-world --list
 ## No-credit demo
 
 ```bash
-python3 scroll-my-world/skills/scroll-my-world/scripts/build_synthetic_demo.py
-python3 scroll-my-world/skills/scroll-my-world/scripts/validate_seams.py \
-  --manifest scroll-my-world/skills/scroll-my-world/assets/demo/generated/seams.json
+pnpm demo:build
+pnpm demo:validate
 python3 -m http.server --directory scroll-my-world/skills/scroll-my-world/assets 8000
 ```
 

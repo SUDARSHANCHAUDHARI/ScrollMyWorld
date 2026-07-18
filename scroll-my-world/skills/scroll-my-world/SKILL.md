@@ -21,7 +21,7 @@ Build a scroll-driven cinematic journey from generated or existing video clips. 
 
 ### 0. Check the toolchain
 
-1. Confirm `ffmpeg`, `ffprobe`, Python 3, and Pillow are available.
+1. Run `python3 scripts/check_environment.py --require-higgsfield` for a Higgsfield build, or without the flag when validating only existing media. Resolve the script relative to this skill directory.
 2. For a Higgsfield build, confirm the `higgsfield` CLI exists. If it is missing, show the official installation options and let the user approve installation. Ask the user to run `higgsfield auth login` when authentication is required; do not handle credentials.
 3. Inspect the live model schemas with `higgsfield model get`. Require start-image support for sequential chains and both start- and end-image support for connector chains.
 4. When Codex image generation is available, offer it as the still-image source. Use one still source for the entire build.
@@ -99,6 +99,7 @@ Report which checks ran, which were skipped, and whether generation costs remain
 ## Bundled resources
 
 - `scripts/extract_boundary_frame.py` — extract the true first or final decoded frame.
+- `scripts/check_environment.py` — report required command/Pillow readiness and optional SDK credential presence without printing values.
 - `scripts/validate_seams.py` — calculate SSIM across encoded clip boundaries and return a failing exit code on mismatch.
 - `scripts/build_synthetic_demo.py` — create deterministic desktop and native portrait demo chains without generation credits.
 - `scripts/knockout.py` — remove only a flat border-connected still background while preserving enclosed matching details.

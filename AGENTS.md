@@ -7,6 +7,7 @@
 - Keep the plugin identifier and its directory name as `scroll-my-world`.
 - Keep `SKILL.md` concise and route detailed guidance through `references/`.
 - Preserve the upstream MIT attribution in both repository and plugin distributions.
+- Keep real credentials in ignored `.env` files or provider-managed credential stores. Only empty placeholders belong in `.env.example`.
 
 ## Implementation
 
@@ -23,7 +24,7 @@
 Run before committing runtime, tooling, or skill changes:
 
 ```bash
-pnpm test
+pnpm verify
 python3 /path/to/skill-creator/scripts/quick_validate.py scroll-my-world/skills/scroll-my-world
 python3 /path/to/plugin-creator/scripts/validate_plugin.py scroll-my-world
 claude plugin validate .

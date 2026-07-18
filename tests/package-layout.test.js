@@ -33,9 +33,18 @@ test('portable skill contains the generation pipeline and runtime', async () => 
   const required = [
     'skills/scroll-my-world/SKILL.md',
     'skills/scroll-my-world/references/higgsfield-pipeline.md',
+    'skills/scroll-my-world/scripts/check_environment.py',
     'skills/scroll-my-world/scripts/knockout.py',
     'skills/scroll-my-world/assets/runtime/scroll-my-world.js',
   ];
 
   await Promise.all(required.map((relativePath) => access(path.join(pluginRoot, relativePath))));
+});
+
+test('repository exposes a no-credit verification command', async () => {
+  const packageJson = await readJson('package.json');
+
+  assert.match(packageJson.scripts.verify, /test/);
+  assert.match(packageJson.scripts.verify, /env:check/);
+  assert.match(packageJson.scripts.verify, /demo:validate/);
 });
