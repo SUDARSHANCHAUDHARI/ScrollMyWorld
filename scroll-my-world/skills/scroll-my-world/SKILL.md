@@ -1,6 +1,6 @@
 ---
 name: scroll-my-world
-description: Build or integrate a cinematic landing page where scrolling scrubs through a seamless chain of pre-rendered camera clips. Use for Higgsfield-generated scroll-through brand worlds, continuous virtual walkthroughs, diorama journeys, product films, native portrait variants, seam diagnosis, and integration of the bundled dependency-free web runtime in Claude Code, Codex, or another SKILL.md-compatible agent.
+description: Build or integrate a cinematic landing page where scrolling scrubs through a seamless chain of pre-rendered camera clips. Use for Higgsfield-generated scroll-through brand worlds, continuous virtual walkthroughs, diorama journeys, product films, native portrait variants, seam diagnosis, and integration of the bundled dependency-free web runtime from Claude Code, Codex, OpenCode, Kimi Code CLI, Qwen Code, or another SKILL.md-compatible agent.
 ---
 
 # Scroll My World
@@ -18,6 +18,11 @@ Build a scroll-driven cinematic journey from generated or existing video clips. 
 - Return the runtime controller's `destroy()` method from framework integrations.
 
 ## Workflow
+
+When asked about installation, agent support, Grok, or Ollama, read
+[agent-compatibility.md](references/agent-compatibility.md). Use
+`scripts/install_agent_skill.py` to list targets or print a dry-run plan. Add
+`--execute` only after the user approves a global installation.
 
 ### 0. Check the toolchain
 
@@ -100,10 +105,12 @@ Report which checks ran, which were skipped, and whether generation costs remain
 
 - `scripts/extract_boundary_frame.py` — extract the true first or final decoded frame.
 - `scripts/check_environment.py` — report required command/Pillow readiness and optional SDK credential presence without printing values.
+- `scripts/install_agent_skill.py` — plan or run credential-free installation for native agents and OpenCode model bridges.
 - `scripts/validate_seams.py` — calculate SSIM across encoded clip boundaries and return a failing exit code on mismatch.
 - `scripts/build_synthetic_demo.py` — create deterministic desktop and native portrait demo chains without generation credits.
 - `scripts/knockout.py` — remove only a flat border-connected still background while preserving enclosed matching details.
 - `references/generation-workflow.md` — intake, provider qualification, budgeting, and camera architecture.
+- `references/agent-compatibility.md` — native agent targets plus Grok/xAI and Ollama routing through OpenCode.
 - `references/higgsfield-pipeline.md` — current CLI preflight, still/video recipes, architecture-specific chaining, and recovery.
 - `references/asset-contract.md` — frame handoff, encoding, manifests, and validation.
 - `references/prompt-patterns.md` — cohesive still and motion prompt structures.

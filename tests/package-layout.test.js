@@ -32,8 +32,10 @@ test('Claude and Codex manifests describe the same plugin version', async () => 
 test('portable skill contains the generation pipeline and runtime', async () => {
   const required = [
     'skills/scroll-my-world/SKILL.md',
+    'skills/scroll-my-world/references/agent-compatibility.md',
     'skills/scroll-my-world/references/higgsfield-pipeline.md',
     'skills/scroll-my-world/scripts/check_environment.py',
+    'skills/scroll-my-world/scripts/install_agent_skill.py',
     'skills/scroll-my-world/scripts/knockout.py',
     'skills/scroll-my-world/assets/runtime/scroll-my-world.js',
   ];

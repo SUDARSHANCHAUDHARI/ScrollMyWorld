@@ -7,9 +7,11 @@
     "test": "node --test && python3 -m unittest discover -s tests -p 'test_*.py'",
     "test:core": "node --test tests/scroll-core.test.js",
     "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "agents:list": "python3 scroll-my-world/skills/scroll-my-world/scripts/install_agent_skill.py --list",
+    "agents:check": "python3 scroll-my-world/skills/scroll-my-world/scripts/install_agent_skill.py --agent all --agent ollama --agent grok --json",
     "env:check": "python3 scroll-my-world/skills/scroll-my-world/scripts/check_environment.py",
     "demo:build": "python3 scroll-my-world/skills/scroll-my-world/scripts/build_synthetic_demo.py",
     "demo:validate": "python3 scroll-my-world/skills/scroll-my-world/scripts/validate_seams.py --manifest scroll-my-world/skills/scroll-my-world/assets/demo/generated/seams.json",
-    "verify": "pnpm test && pnpm env:check && pnpm demo:build && pnpm demo:validate"
+    "verify": "pnpm test && pnpm agents:check && pnpm env:check && pnpm demo:build && pnpm demo:validate"
   }
 }
