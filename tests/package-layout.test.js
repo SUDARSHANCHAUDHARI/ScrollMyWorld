@@ -67,3 +67,32 @@ test('repository exposes a no-credit verification command', async () => {
   assert.match(packageJson.scripts.verify, /env:check/);
   assert.match(packageJson.scripts.verify, /demo:validate/);
 });
+
+test('README documents the complete project and author identity', async () => {
+  const readme = await readFile(path.join(repoRoot, 'README.md'), 'utf8');
+
+  for (const heading of [
+    '## Supported AI agents and models',
+    '## Credentials and security',
+    '## Browser runtime',
+    '## Development and verification',
+    '## Release',
+    '## Author and maintainer',
+  ]) {
+    assert.match(readme, new RegExp(`^${heading}$`, 'm'));
+  }
+  assert.match(readme, /Sudarshan Chaudhari/);
+  assert.match(readme, /SudarshanTechLabs/);
+  assert.match(readme, /SUDARSHANCHAUDHARI/);
+  assert.match(readme, /sudarshantechlabs@gmail\.com/);
+});
+
+test('README local links resolve to repository files', async () => {
+  const readme = await readFile(path.join(repoRoot, 'README.md'), 'utf8');
+  const targets = [...readme.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)]
+    .map(match => match[1])
+    .filter(target => !/^(?:https?:|mailto:|#)/.test(target))
+    .map(target => decodeURIComponent(target.split('#', 1)[0]));
+
+  await Promise.all(targets.map(target => access(path.resolve(repoRoot, target))));
+});
