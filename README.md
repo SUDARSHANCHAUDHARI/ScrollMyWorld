@@ -28,8 +28,8 @@ Use the open [Vercel skills CLI](https://github.com/vercel-labs/skills). The dir
 URL works even though the repository also contains plugin packaging and tests:
 
 ```bash
-npx skills add https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/tree/main/scroll-my-world/skills/scroll-my-world
-npx skills add https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/tree/main/scroll-my-world/skills/scroll-my-world -a codex
+npx skills@1.5.19 add https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/tree/main/scroll-my-world/skills/scroll-my-world
+npx skills@1.5.19 add https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/tree/main/scroll-my-world/skills/scroll-my-world -a codex
 ```
 
 In Codex, invoke `$scroll-my-world`, browse it through `/skills`, or ask naturally for a
@@ -46,9 +46,9 @@ python3 scroll-my-world/skills/scroll-my-world/scripts/install_agent_skill.py \
 Add `--execute` only when you want the helper to perform the global installation. See
 [agent compatibility](scroll-my-world/skills/scroll-my-world/references/agent-compatibility.md)
 for Cursor, GitHub Copilot, Gemini CLI, Trae, and Trae CN targets. Use `--agent all` to
-delegate to the skills CLI's complete live agent registry.
+delegate to the pinned skills CLI's complete agent registry.
 
-The current skills CLI package declares Node.js 22.20 or newer. Claude marketplace
+The pinned skills CLI `1.5.19` declares Node.js 22.20 or newer. Claude marketplace
 installation does not depend on that CLI.
 
 ### Grok and Ollama
@@ -81,8 +81,8 @@ cp -R ScrollMyWorld/scroll-my-world/skills/scroll-my-world ~/.codex/skills/
   and decoded seam validation.
 - Python 3.9 or newer with Pillow for the optional border-connected background knockout.
 - The Codex image-generation tool or CLI is optional as an alternative still-image source.
-- Node.js 20 and `pnpm` are sufficient for this repository's tests; the separately
-  maintained skills CLI currently declares Node.js 22.20 or newer.
+- Node.js 20 and `pnpm` are sufficient for this repository's tests; the pinned skills
+  CLI `1.5.19` declares Node.js 22.20 or newer.
 
 Generated media costs credits and can take time. The skill estimates the chosen desktop
 and mobile chains and obtains explicit approval before starting paid jobs.
@@ -161,8 +161,12 @@ same implementation.
 Run the complete no-credit repository gate:
 
 ```bash
+pnpm install --frozen-lockfile
 pnpm verify
 ```
+
+The Node suite includes DOM integration coverage through the pinned Happy DOM development
+dependency. The shipped browser runtime remains dependency-free.
 
 Maintainers with the canonical Codex/Claude validators can additionally run:
 
@@ -175,7 +179,7 @@ claude plugin validate .
 Validate cross-agent discovery locally with the skills CLI:
 
 ```bash
-npx skills add ./scroll-my-world --list
+npx skills@1.5.19 add ./scroll-my-world --list
 ```
 
 ## No-credit demo
@@ -197,3 +201,4 @@ validation, a true-last-frame extractor, a lifecycle-safe runtime, and dual Clau
 packaging.
 
 Scroll My World is MIT licensed. See [LICENSE](LICENSE).
+Release history is recorded in [CHANGELOG.md](CHANGELOG.md).

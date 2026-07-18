@@ -1,6 +1,6 @@
 ---
 name: scroll-my-world
-description: Build or integrate a cinematic landing page where scrolling scrubs through a seamless chain of pre-rendered camera clips. Use for Higgsfield-generated scroll-through brand worlds, continuous virtual walkthroughs, diorama journeys, product films, native portrait variants, seam diagnosis, and integration of the bundled dependency-free web runtime from Claude Code, Codex, OpenCode, Kimi Code CLI, Qwen Code, or another SKILL.md-compatible agent.
+description: Build cinematic websites where scrolling scrubs seamless camera clips. Use for Higgsfield scroll worlds, virtual walkthroughs, product films, portrait variants, seam validation, or bundled runtime integration in SKILL.md-compatible coding agents.
 ---
 
 # Scroll My World

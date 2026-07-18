@@ -1,11 +1,16 @@
 {
   "name": "scroll-my-world-workspace",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.28.2",
   "scripts": {
     "test": "node --test && python3 -m unittest discover -s tests -p 'test_*.py'",
     "test:core": "node --test tests/scroll-core.test.js",
+    "test:runtime": "node --test tests/runtime-dom.test.js",
     "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "agents:list": "python3 scroll-my-world/skills/scroll-my-world/scripts/install_agent_skill.py --list",
     "agents:check": "python3 scroll-my-world/skills/scroll-my-world/scripts/install_agent_skill.py --agent all --agent ollama --agent grok --json",
@@ -13,5 +18,8 @@
     "demo:build": "python3 scroll-my-world/skills/scroll-my-world/scripts/build_synthetic_demo.py",
     "demo:validate": "python3 scroll-my-world/skills/scroll-my-world/scripts/validate_seams.py --manifest scroll-my-world/skills/scroll-my-world/assets/demo/generated/seams.json",
     "verify": "pnpm test && pnpm agents:check && pnpm env:check && pnpm demo:build && pnpm demo:validate"
+  },
+  "devDependencies": {
+    "happy-dom": "20.10.6"
   }
 }

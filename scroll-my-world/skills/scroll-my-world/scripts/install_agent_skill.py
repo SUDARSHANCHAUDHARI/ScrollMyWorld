@@ -14,6 +14,7 @@ DEFAULT_SOURCE = (
     "https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/"
     "tree/main/scroll-my-world/skills/scroll-my-world"
 )
+SKILLS_CLI_PACKAGE = "skills@1.5.19"
 
 NATIVE_AGENTS = {
     "claude-code": "Claude Code",
@@ -66,6 +67,7 @@ def build_catalog() -> dict:
             for key, value in MODEL_BACKENDS.items()
         },
         "aliases": dict(ALIASES),
+        "skillsCli": SKILLS_CLI_PACKAGE,
         "source": DEFAULT_SOURCE,
     }
 
@@ -97,7 +99,7 @@ def _normalize_requests(requested: Sequence[str]) -> list[str]:
 
 
 def _command_parts(source: str, install_targets: Sequence[str]) -> list[str]:
-    parts = ["npx", "skills", "add", source, "-g"]
+    parts = ["npx", SKILLS_CLI_PACKAGE, "add", source, "-g"]
     for target in install_targets:
         parts.extend(("-a", target))
     parts.append("-y")
@@ -149,7 +151,7 @@ def render_catalog() -> str:
         f"  {backend:<16} {metadata['label']}"
         for backend, metadata in MODEL_BACKENDS.items()
     )
-    lines.append("Use --agent all for the live registry; this is an intentional bulk target.")
+    lines.append("Use --agent all for the pinned registry; this is an intentional bulk target.")
     lines.append("Use --agent NAME to print a plan; add --execute to install globally.")
     return "\n".join(lines)
 
@@ -167,7 +169,7 @@ def execute_plan(
             check=False,
         )
     except OSError as error:
-        emit(f"ERROR unable to run npx skills: {error}")
+        emit(f"ERROR unable to run npx {SKILLS_CLI_PACKAGE}: {error}")
         return 127
     return completed.returncode
 
@@ -194,7 +196,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--execute",
         action="store_true",
-        help="Run the generated npx skills add command",
+        help=f"Run the generated npx {SKILLS_CLI_PACKAGE} add command",
     )
     parser.add_argument("--list", action="store_true", help="List supported targets")
     return parser.parse_args()

@@ -44,6 +44,7 @@ class AgentSupportTests(unittest.TestCase):
         module = load_module()
         plan = module.build_install_plan(["codex", "kimi-code-cli", "qwen-code"])
 
+        self.assertTrue(plan["command"].startswith("npx skills@1.5.19 add "))
         self.assertEqual(
             plan["installTargets"], ["codex", "kimi-code-cli", "qwen-code"]
         )

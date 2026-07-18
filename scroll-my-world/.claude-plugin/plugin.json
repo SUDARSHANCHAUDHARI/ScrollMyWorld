@@ -1,6 +1,6 @@
 {
   "name": "scroll-my-world",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Build immersive scroll-scrubbed cinematic worlds with frame-locked generated video and a portable web runtime.",
   "author": {
     "name": "SudarshanTechLabs",

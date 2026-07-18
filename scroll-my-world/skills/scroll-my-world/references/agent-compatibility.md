@@ -6,7 +6,7 @@ every supported agent; do not fork the workflow or copy credentials into the rep
 ## Native skill hosts
 
 The open [Vercel skills CLI](https://github.com/vercel-labs/skills) supports more than
-70 agents. This repository highlights the following verified target IDs:
+70 agents. This repository pins tested release `1.5.19` and highlights these target IDs:
 
 | Agent | CLI target |
 | --- | --- |
@@ -29,9 +29,9 @@ python3 scripts/install_agent_skill.py --agent codex --agent opencode
 python3 scripts/install_agent_skill.py --agent all
 ```
 
-`--agent all` passes the CLI's live `*` agent selector instead of hard-coding today's
-complete registry. It is an intentional bulk target; prefer named agents when only a
-few hosts are needed.
+`--agent all` passes the pinned CLI's `*` agent selector instead of duplicating its
+registry. It is an intentional bulk target; prefer named agents when only a few hosts
+are needed.
 
 Nothing is installed unless `--execute` is added. Global installation writes to the
 selected agents' skill directories, so obtain the user's approval before executing it.

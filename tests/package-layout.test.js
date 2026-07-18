@@ -23,10 +23,13 @@ test('Claude marketplace exposes the nested cross-agent plugin', async () => {
 test('Claude and Codex manifests describe the same plugin version', async () => {
   const claude = await readJson('scroll-my-world/.claude-plugin/plugin.json');
   const codex = await readJson('scroll-my-world/.codex-plugin/plugin.json');
+  const workspace = await readJson('package.json');
 
   assert.equal(claude.name, 'scroll-my-world');
   assert.equal(codex.name, claude.name);
   assert.equal(codex.version, claude.version);
+  assert.equal(workspace.version, '0.3.0');
+  assert.equal(claude.version, workspace.version);
 });
 
 test('portable skill contains the generation pipeline and runtime', async () => {
@@ -41,6 +44,20 @@ test('portable skill contains the generation pipeline and runtime', async () => 
   ];
 
   await Promise.all(required.map((relativePath) => access(path.join(pluginRoot, relativePath))));
+  await access(path.join(repoRoot, 'CHANGELOG.md'));
+});
+
+test('skill trigger stays concise enough for reliable routing', async () => {
+  const skill = await readFile(
+    path.join(pluginRoot, 'skills/scroll-my-world/SKILL.md'),
+    'utf8',
+  );
+  const description = skill.match(/^description:\s*(.+)$/m)?.[1] ?? '';
+
+  assert.ok(description.length >= 80);
+  assert.ok(description.length <= 250);
+  assert.match(description, /scroll/i);
+  assert.match(description, /seam/i);
 });
 
 test('repository exposes a no-credit verification command', async () => {
