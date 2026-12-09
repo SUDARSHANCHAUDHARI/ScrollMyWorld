@@ -20,6 +20,6 @@
     "verify": "pnpm test && pnpm agents:check && pnpm env:check && pnpm demo:build && pnpm demo:validate"
   },
   "devDependencies": {
-    "happy-dom": "20.10.6"
+    "happy-dom": "21.0.4"
   }
 }
