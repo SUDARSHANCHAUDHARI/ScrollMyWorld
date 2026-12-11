@@ -85,7 +85,7 @@ smw_download_result() {
   smw_url=$(jq -r \
     'if type == "array" then .[0].result_url else .result_url end // empty' \
     "$smw_json")
-  [ -n "$smw_url" ] && curl -fsSL "$smw_url" -o "$smw_output"
+  [ -n "$smw_url" ] && curl --proto '=https' --proto-redir '=https' -fsSL "$smw_url" -o "$smw_output"
 }
 ```
 
