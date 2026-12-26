@@ -213,7 +213,7 @@ cp -R ScrollMyWorld/scroll-my-world/skills/scroll-my-world ~/.config/opencode/sk
 | Purpose | Requirement |
 | --- | --- |
 | Repository tests | Node.js `>=20.0.0`, pnpm `10.28.2`, Python `>=3.9` |
-| DOM integration tests | Pinned development dependency `happy-dom@20.10.6` |
+| DOM integration tests | Pinned development dependency `happy-dom@21.0.4` |
 | Cross-agent skills CLI | Node.js `>=22.20.0`, `skills@1.5.19` |
 | Media encoding and validation | `ffmpeg`, `ffprobe`, Python, Pillow |
 | Provider command parsing/downloads | `jq`, `curl` |
