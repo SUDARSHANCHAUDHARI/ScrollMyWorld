@@ -15,9 +15,6 @@ Gemini CLI, GitHub Copilot, Cursor, Trae, and other `SKILL.md`-compatible coding
 Model backends such as Grok, Ollama, Kimi/Moonshot, Qwen, MiniMax, and Z.AI/GLM can run
 the same skill through a tool-capable host such as OpenCode.
 
-> This is a private repository. GitHub installation and release links require access to
-> `SUDARSHANCHAUDHARI/ScrollMyWorld`.
-
 ## Table of contents
 
 - [Why Scroll My World](#why-scroll-my-world)
@@ -543,7 +540,7 @@ ScrollMyWorld/
 
 ## Release
 
-Latest private release: [`v0.3.0`](https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/releases/tag/v0.3.0)
+Latest release: [`v0.3.0`](https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/releases/tag/v0.3.0)
 
 Release asset:
 [scroll-my-world-plugin-v0.3.0.zip](https://github.com/SUDARSHANCHAUDHARI/ScrollMyWorld/releases/download/v0.3.0/scroll-my-world-plugin-v0.3.0.zip)
